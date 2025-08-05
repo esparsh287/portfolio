@@ -23,6 +23,8 @@
       cursor: pointer;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2/dist/fireworks.min.js"></script>
+
 </head>
 <body>
   <div id="header">
@@ -171,7 +173,7 @@
           <div class="layer">
             <h3>Django Blog App</h3>
             <p>A web app that allows users to add, edit, delete blogs along with commenting on posts.</p>
-            <a href="#"><i class="fas fa-external-link-alt"></i></a>
+            <a href="https://github.com/esparsh287/blogs-using-django" target="_blank"><i class="fas fa-external-link-alt"></i></a>
           </div>
         </div>
 
@@ -180,13 +182,13 @@
           <div class="layer">
             <h3>Note App</h3>
             <p>A web app that allows users to add, edit, delete notes using FastAPI.</p>
-            <a href="#"><i class="fas fa-external-link-alt"></i></a>
+            <a href="https://github.com/esparsh287/fastAPI-noteApp" target="_blank"><i class="fas fa-external-link-alt"></i></a>
           </div>
         </div>
 
         <!-- Hidden Projects -->
         <div class="work hidden">
-          <img src="https://cdn.pixabay.com/photo/2017/01/31/13/14/frog-2023856_1280.jpg">
+          <img src="images/frogger.jpeg">
           <div class="layer">
             <h3>Frogger Game</h3>
             <p>Recreated the classic arcade Frogger game using HTML, CSS, and JavaScript.</p>
@@ -195,7 +197,7 @@
         </div>
 
         <div class="work hidden">
-          <img src="https://cdn.pixabay.com/photo/2015/05/31/14/23/mole-791928_1280.jpg">
+          <img src="images/whack.png">
           <div class="layer">
             <h3>Whack-a-Mole</h3>
             <p>A fun and interactive game built with JavaScript DOM manipulation.</p>
@@ -204,7 +206,7 @@
         </div>
 
         <div class="work hidden">
-          <img src="https://cdn.pixabay.com/photo/2021/01/12/21/48/game-5910930_1280.jpg">
+          <img src="images/rps.jpeg">
           <div class="layer">
             <h3>Rock Paper Scissors</h3>
             <p>Simple JavaScript-based game with basic UI and logic.</p>
@@ -213,7 +215,7 @@
         </div>
 
         <div class="work hidden">
-          <img src="https://cdn.pixabay.com/photo/2016/11/29/03/53/news-1868707_1280.jpg">
+          <img src="images/news.jpeg">
           <div class="layer">
             <h3>News Wizard</h3>
             <p>ReactJS app that fetches and displays latest news with category filters.</p>
@@ -255,7 +257,16 @@
           <input type="text" name="Name" placeholder="Enter your name" required>
           <input type="email" name="Email" placeholder="Your Email" required>
           <textarea name="Message" rows="6" placeholder="Your Query"></textarea>
-          <button type="submit" class="btn btn2">Submit</button>
+          <button type="submit" class="btn btn2" id="submit-btn">
+          <span class="btn-text">Submit</span>
+          <span class="btn-loader" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i>
+          </span>
+        </button>
+          <div id="loader" style="display:none; text-align:center; margin-top:10px;">
+          <div class="spinner"></div>
+          </div>
+
         </form>
         <span id="msg"></span>
       </div>
@@ -265,8 +276,12 @@
     <p>Copyright &copy; Esparsh</p>
   </div>
 </div>
-
+<div id="celebration-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; display: none;">
+  <div id="fireworks-container"></div>
+  <div id="balloons-container"></div>
+</div>
  <script>
+  // Tab switching functionality
   var tablinks = document.getElementsByClassName("tab-links");
   var tabcontains = document.getElementsByClassName("tab-contains");
 
@@ -285,33 +300,79 @@
     event.currentTarget.classList.add("active-link");
     document.getElementById(tabname).classList.add("active-tab");
   }
-</script>
-<script>
+
+
+
+  // Form submission 
   const scriptURL = 'https://script.google.com/macros/s/AKfycbz4qTxdRpGXUejy6xZ9t0ih1oxlKAAywq4VbhWK7aShQYZaMDg9WjLdopNdBaH08EXkQg/exec'
   const form = document.forms['submit-to-google-sheet']
   const msg= document.getElementById('msg')
+  const submitBtn = document.getElementById('submit-btn')
+const btnText = submitBtn.querySelector('.btn-text')
+const btnLoader = submitBtn.querySelector('.btn-loader')
 
   form.addEventListener('submit', e => {
-    e.preventDefault()
-    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-      .then(response => {
-        msg.innerHTML= "Message submitted successfully!!!!"
-        setTimeout(function(){
-          msg.innerHTML=''
-        }, 5000)
-        form.reset()
-      })
-      .catch(error => console.error('Error!', error.message))
-  })
-</script>
-<script>
-    function toggleProjects() {
-      const hiddenProjects = document.querySelectorAll('.work.hidden');
-      hiddenProjects.forEach(project => project.classList.remove('hidden'));
-
-      const seeMoreBtn = document.querySelector('.btn');
-      seeMoreBtn.style.display = 'none'; // Hide after click
+  e.preventDefault()
+  
+  // Show loading state
+  btnText.style.display = 'none'
+  btnLoader.style.display = 'inline-block'
+  submitBtn.disabled = true
+  
+  fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+    .then(response => {
+      msg.innerHTML = "Message submitted successfully!!!!"
+      setTimeout(function(){
+        msg.innerHTML = ''
+      }, 5000)
+      form.reset()
+    })
+    .catch(error => {
+      console.error('Error!', error.message)
+      msg.innerHTML = "Error submitting message. Please try again."
+    })
+    .finally(() => {
+      // Reset button state
+      btnText.style.display = 'inline-block'
+      btnLoader.style.display = 'none'
+      submitBtn.disabled = false
+    })
+})
+  // Projects toggle functionality
+  function toggleProjects() {
+    const hiddenProjects = document.querySelectorAll('.work.hidden');
+    const seeMoreBtn = document.querySelector('.btn');
+    const workList = document.querySelector('.work-li');
+    
+    seeMoreBtn.classList.add('loading');
+    
+    if (hiddenProjects.length > 0) {
+      workList.classList.remove('hidden-projects');
+      hiddenProjects.forEach((project, index) => {
+        setTimeout(() => {
+          project.classList.remove('hidden');
+          if (index === hiddenProjects.length - 1) {
+            seeMoreBtn.textContent = 'See less';
+            seeMoreBtn.classList.remove('loading');
+          }
+        }, index * 100);
+      });
+    } else {
+      workList.classList.add('hidden-projects');
+      const allProjects = document.querySelectorAll('#portfolio .work');
+      const projectsToHide = Array.from(allProjects).slice(4);
+      projectsToHide.reverse().forEach((project, index) => {
+        setTimeout(() => {
+          project.classList.add('hidden');
+          if (index === projectsToHide.length - 1) {
+            seeMoreBtn.textContent = 'See more';
+            seeMoreBtn.classList.remove('loading');
+            setTimeout(() => workList.classList.remove('hidden-projects'), 500);
+          }
+        }, index * 100);
+      });
     }
-  </script>
+  }
+</script>
 </body>
 </html>
