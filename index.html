@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Portfolio- Esparsh</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <style>
+    .hidden {
+      display: none;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: #ff004f;
+      color: white;
+      padding: 10px 30px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="header">
+    <div class="container">
+      <nav>
+        <img src="images/et.jpg" class="logo">
+        <ul>
+          <li><a href="#header">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact Me</a></li>
+        </ul>
+      </nav>
+      <div class="header-text">
+        <p>Django Developer</p>
+        <h1>Hi, I'm <span>Esparsh</span> <br>Tamrakar from Nepal.</h1>
+      </div>
+    </div>
+  </div>
+  <div id="about">
+    <div class="container">
+      <div class="row">
+        <div class="about-col-1">
+          <img src="images/i2.jpg">
+        </div>
+        <div class="about-col-2">
+          <h1 class="subtitle">About Me</h1>
+          <p>I’m a passionate full-stack developer with experience building dynamic web applications using Django, HTML, CSS, and JavaScript. I enjoy turning ideas into reality through clean code and intuitive design. I'm currently focused on building practical projects and continuously improving my development skills.</p>
+          <div class="tab-titles">
+            <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
+            <p class="tab-links" onclick="opentab('education')">Education</p>
+          </div>
+          <div class="tab-contains active-tab" id="skills">
+            <ul>
+              <li><span>Django</span><br>Backend Developer</li>
+              <li><span>Flutter</span><br>App Development</li>
+              <li><span>Web Developer</span><br>Full Stack web developer</li>
+            </ul>
+          </div>
+         
+          <div class="tab-contains" id="education">
+            <ul>
+              <li><span>2021-2025</span><br>Kathmandu Engineering College(83.57%)</li>
+              <li><span>2018-2020</span><br>Prasadi Academy(3.72 CGPA)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="services">
+    <div class="container">
+      <h1 class="subtitle">My Services</h1>
+      <div class="services-list">
+        <div>
+          <i class="fas fa-code"></i>
+          <h2>Full-stack Web Development</h2>
+            <p>I design and develop scalable RESTful APIs using Django REST Framework, enabling seamless integration between frontend and backend systems for web and mobile applications.</p>
+            <a href="#">Learn More</a>
+        </div>
+         <div>
+          <i class="fab fa-app-store"></i>
+        <h2>Flutter App Development</h2>
+        <p>I create cross-platform mobile apps with Flutter, offering smooth UI and powerful functionality for Android and iOS platforms using a single codebase.</p>
+        <a href="#">Learn More</a>
+      </div>
+      </div>
+    </div>
+  </div>
+  
+<!-- <div id="portfolio">
+  <div class="container">
+    <h1 class="subtitle">My Projects</h1>
+    <div class="work-li">
+      
+      <div class="work">
+        <img src="images/web.webp">
+        <div class="layer">
+          <h3>SugarCare</h3>
+          <p>Created a web app for diabetes prediction using SVM, Diabetes foot ulcer and DRP detection using CNN.</p>
+          <a href="https://github.com/esparsh287/SugarCare" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </div>
+
+      <div class="work">
+        <img src="images/app.jpeg">
+        <div class="layer">
+          <h3>Sajha Bookstore</h3>
+          <p>Created an ecommerce app to buy, sell and rent used books using Flutter and Firebase.</p>
+          <a href="https://github.com/esparsh287/Sajha_Bookstore" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </div>
+
+      <div class="work">
+        <img src="images/blog.jpeg">
+        <div class="layer">
+          <h3>Django Blog App</h3>
+          <p>A web app that allows users to add, edit, delete blogs along with commenting on posts.</p>
+          <a href="#"><i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </div>
+
+      <div class="work">
+        <img src="images/notes.jpeg">
+        <div class="layer">
+          <h3>Note App</h3>
+          <p>A web app that allows users to add, edit, delete notes using FastAPI.</p>
+          <a href="#"><i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </div>
+
+    </div>
+    <a href="#" class="btn">See more</a>
+  </div>
+</div> -->
+
+
+<div id="portfolio">
+    <div class="container">
+      <h1 class="subtitle">My Projects</h1>
+      <div class="work-li">
+
+        <!-- Original Projects -->
+        <div class="work">
+          <img src="images/web.webp">
+          <div class="layer">
+            <h3>SugarCare</h3>
+            <p>Created a web app for diabetes prediction using SVM, Diabetes foot ulcer and DRP detection using CNN.</p>
+            <a href="https://github.com/esparsh287/SugarCare" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+
+        <div class="work">
+          <img src="images/app.jpeg">
+          <div class="layer">
+            <h3>Sajha Bookstore</h3>
+            <p>Created an ecommerce app to buy, sell and rent used books using Flutter and Firebase.</p>
+            <a href="https://github.com/esparsh287/Sajha_Bookstore" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+
+        <div class="work">
+          <img src="images/blog.jpeg">
+          <div class="layer">
+            <h3>Django Blog App</h3>
+            <p>A web app that allows users to add, edit, delete blogs along with commenting on posts.</p>
+            <a href="#"><i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+
+        <div class="work">
+          <img src="images/notes.jpeg">
+          <div class="layer">
+            <h3>Note App</h3>
+            <p>A web app that allows users to add, edit, delete notes using FastAPI.</p>
+            <a href="#"><i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+
+        <!-- Hidden Projects -->
+        <div class="work hidden">
+          <img src="https://cdn.pixabay.com/photo/2017/01/31/13/14/frog-2023856_1280.jpg">
+          <div class="layer">
+            <h3>Frogger Game</h3>
+            <p>Recreated the classic arcade Frogger game using HTML, CSS, and JavaScript.</p>
+            <a href="https://github.com/esparsh287/Frogger-Game" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+
+        <div class="work hidden">
+          <img src="https://cdn.pixabay.com/photo/2015/05/31/14/23/mole-791928_1280.jpg">
+          <div class="layer">
+            <h3>Whack-a-Mole</h3>
+            <p>A fun and interactive game built with JavaScript DOM manipulation.</p>
+            <a href="https://github.com/esparsh287/Whack-A-Mole" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+
+        <div class="work hidden">
+          <img src="https://cdn.pixabay.com/photo/2021/01/12/21/48/game-5910930_1280.jpg">
+          <div class="layer">
+            <h3>Rock Paper Scissors</h3>
+            <p>Simple JavaScript-based game with basic UI and logic.</p>
+            <a href="https://github.com/esparsh287/Rock-Paper-Scissors" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+
+        <div class="work hidden">
+          <img src="https://cdn.pixabay.com/photo/2016/11/29/03/53/news-1868707_1280.jpg">
+          <div class="layer">
+            <h3>News Wizard</h3>
+            <p>ReactJS app that fetches and displays latest news with category filters.</p>
+            <a href="https://github.com/esparsh287/News-Wizard" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Button to show more -->
+      <button class="btn" onclick="toggleProjects()">See more</button>
+    </div>
+  </div>
+
+
+
+
+<div id="contact">
+  <div class="container">
+    <div class="row">
+      <div class="contact-left">
+        <h1 class="subtitle">Contact Me</h1>
+        <p><i class="fas fa-paper-plane"></i>esparsh.tamrakar@gmail.com</p>
+        <p><i class="fas fa-phone-square-alt"></i>+977 9863441611</p>
+        <div class="social-icons">
+          <a href="https://www.linkedin.com/in/esparsh-tamrakar/">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="https://github.com/esparsh287" >
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.instagram.com/esparsh_tamrakar/">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+        <a href="images/Esparsh Tamrakar-CV-.pdf" class="btn btn2" download>Download CV</a>
+      </div>
+      <div class="contact-right">
+        <form name="submit-to-google-sheet">
+          <input type="text" name="Name" placeholder="Enter your name" required>
+          <input type="email" name="Email" placeholder="Your Email" required>
+          <textarea name="Message" rows="6" placeholder="Your Query"></textarea>
+          <button type="submit" class="btn btn2">Submit</button>
+        </form>
+        <span id="msg"></span>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">
+    <p>Copyright &copy; Esparsh</p>
+  </div>
+</div>
+
+ <script>
+  var tablinks = document.getElementsByClassName("tab-links");
+  var tabcontains = document.getElementsByClassName("tab-contains");
+
+  function opentab(tabname) {
+    // Remove 'active-link' from all tab links
+    for (let tablink of tablinks) {
+      tablink.classList.remove("active-link");
+    }
+
+    // Remove 'active-tab' from all tab contents
+    for (let tabcontain of tabcontains) {
+      tabcontain.classList.remove("active-tab");
+    }
+
+    // Add active class to the clicked tab and show its content
+    event.currentTarget.classList.add("active-link");
+    document.getElementById(tabname).classList.add("active-tab");
+  }
+</script>
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbz4qTxdRpGXUejy6xZ9t0ih1oxlKAAywq4VbhWK7aShQYZaMDg9WjLdopNdBaH08EXkQg/exec'
+  const form = document.forms['submit-to-google-sheet']
+  const msg= document.getElementById('msg')
+
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        msg.innerHTML= "Message submitted successfully!!!!"
+        setTimeout(function(){
+          msg.innerHTML=''
+        }, 5000)
+        form.reset()
+      })
+      .catch(error => console.error('Error!', error.message))
+  })
+</script>
+<script>
+    function toggleProjects() {
+      const hiddenProjects = document.querySelectorAll('.work.hidden');
+      hiddenProjects.forEach(project => project.classList.remove('hidden'));
+
+      const seeMoreBtn = document.querySelector('.btn');
+      seeMoreBtn.style.display = 'none'; // Hide after click
+    }
+  </script>
+</body>
+</html>
